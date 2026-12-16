@@ -15,5 +15,5 @@ func InitAuth(router *echo.Echo, dependencies Dependencies) {
 	// Initialize the instances
 	in.Init(dependencies)
 	// Load the routes
-	ro.LoadRoutes(router)
+	ro.LoadAuthRoutes(router)
 }
