@@ -10,12 +10,12 @@ import (
 // SignIn godoc
 func (s *ServiceImpl) SignIn(ctx context.Context, email string) (*sc.UserResponse, error) {
 	// Read user by email
-	user, err := s.repository.ReadUserByEmail(ctx, email)
+	userID, err := s.repository.ReadUserIDByEmail(ctx, email)
 	if err != nil {
 		return nil, err
 	}
 	// Generate token simulation
-	token := fmt.Sprintf("demo-token-%d", user.ID)
+	token := fmt.Sprintf("demo-token-%d", userID)
 	// Return user response
 	return &sc.UserResponse{
 		Token: token,

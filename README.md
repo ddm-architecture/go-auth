@@ -14,7 +14,7 @@ This module is responsible for user authentication and the associated user data.
 ## Installation
 
 ```bash
-go get github.com/ddm-architecture/go-auth@v0.1.0
+go get github.com/ddm-architecture/go-auth@v0.1.3
 ```
 
 To install the latest available version:
@@ -30,7 +30,7 @@ This module follows [Semantic Versioning](https://semver.org/).
 To publish a new version:
 
 ```bash
-git tag v0.1.0
+git tag v0.1.3
 ```
 
 Publish tags:

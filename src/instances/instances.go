@@ -7,17 +7,17 @@ import (
 	bo "github.com/ddm-architecture/go-shared/bootstrap"
 )
 
-var instance *AuthDependencies
+var instance *Dependencies
 
-// AuthDependencies represents the dependencies required by the auth module.
-type AuthDependencies struct {
+// Dependencies represents the dependencies required by the auth module.
+type Dependencies struct {
 	DB        *sql.DB
 	Logger    *slog.Logger
 	Validator *bo.CustomValidator
 }
 
 // Init initializes the module dependencies.
-func Init(dependencies AuthDependencies) {
+func Init(dependencies Dependencies) {
 	instance = &dependencies
 }
 

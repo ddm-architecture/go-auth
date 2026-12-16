@@ -9,16 +9,16 @@ import (
 	"github.com/labstack/echo/v5"
 )
 
-// LoadAuthRoutes loads the auth routes.
-func LoadAuthRoutes(router *echo.Echo) {
+// LoadRoutes loads the auth routes.
+func LoadRoutes(router *echo.Echo) {
 	// Create new repository
 	repository := rp.NewRepository()
 	// Create new service
 	service := se.NewService(repository)
 	// Create new controller
 	controller := co.NewController(service)
-	// Load the auth routes
+	// Load the routes
 	routes := ro.NewRoutes(router, controller)
-	// Load the auth routes
-	routes.LoadAuthRoutes()
+	// Load the routes
+	routes.LoadRoutes()
 }

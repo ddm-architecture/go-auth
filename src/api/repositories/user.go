@@ -5,36 +5,30 @@ import (
 	"database/sql"
 	"errors"
 
-	mo "github.com/ddm-architecture/go-auth/src/models"
 	er "github.com/ddm-architecture/go-shared/errors"
 )
 
-// ReadUserByEmail returns a user by email.
-func (r *RepositoryImpl) ReadUserByEmail(ctx context.Context, email string) (*mo.User, error) {
-	var user mo.User
+// ReadUserIDByEmail returns a user ID by email.
+func (r *RepositoryImpl) ReadUserIDByEmail(ctx context.Context, email string) (int64, error) {
+	var id int64
 
 	query := `
-		SELECT id, name, email, created_at
+		SELECT id
 		FROM users
 		WHERE email = ?
 	`
 
-	err := r.db.QueryRowContext(ctx, query, email).Scan(
-		&user.ID,
-		&user.Name,
-		&user.Email,
-		&user.CreatedAt,
-	)
+	err := r.db.QueryRowContext(ctx, query, email).Scan(&id)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
-			return nil, er.ErrNotFound
+			return 0, er.ErrNotFound
 		}
 
-		r.logger.Error("failed to read user by email",
+		r.logger.Error("failed to read user ID by email",
 			"error", err,
 		)
-		return nil, err
+		return 0, err
 	}
 
-	return &user, nil
+	return id, nil
 }

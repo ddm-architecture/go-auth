@@ -35,7 +35,7 @@ func main() {
 	// Build the HTTP router.
 	router := buildRouter(logger)
 	// Initialize the auth module
-	au.InitAuth(router, au.Dependencies{
+	au.Init(router, au.Dependencies{
 		DB:        sb.GetDatabaseInstance(),
 		Logger:    logger,
 		Validator: validator,
